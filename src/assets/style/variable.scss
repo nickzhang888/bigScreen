@@ -1,0 +1,139 @@
+// ============================================
+// 大屏样式变量（兼容旧版）
+// ============================================
+// 注意：新项目建议使用 @/assets/styles/ 目录下的模块化样式文件
+
+// ============ 基础尺寸 ============
+$baseWidth: 1920 !default;
+$baseHeight: 1080 !default;
+
+// ============ 颜色系统 ============
+// 主色调
+$primary-color: #1890ff !default;
+$success-color: #52c41a !default;
+$warning-color: #faad14 !default;
+$error-color: #f5222d !default;
+
+// 大屏专用色
+$color-cyan: #00ffff !default;
+$color-cyan-light: rgba(0, 255, 255, 0.8) !default;
+$color-neon-blue: #00c3ff !default;
+$color-neon-green: #23d0b3 !default;
+$color-neon-orange: #dca550 !default;
+$color-neon-red: #ff4d4f !default;
+
+// 背景色
+$bg-dark: #0b1c27 !default;
+$bg-darker: #02052e !default;
+$bg-card: rgba(11, 28, 39, 0.9) !default;
+$bg-dialog: rgba(10, 15, 30, 0.95) !default;
+
+// 边框色
+$border-primary: rgba(29, 168, 236, 0.5) !default;
+$border-highlight: #05effc !default;
+$border-color-base: #d9d9d9 !default;
+$border-color-split: #f0f0f0 !default;
+
+// 文字色
+$text-primary: #ffffff !default;
+$text-secondary: rgba(255, 255, 255, 0.65) !default;
+$text-tertiary: rgba(255, 255, 255, 0.45) !default;
+$text-disabled: rgba(255, 255, 255, 0.25) !default;
+
+// 渐变色
+$gradient-primary: linear-gradient(
+  180deg,
+  #1994e0 38.49%,
+  #19dae0 100%
+) !default;
+
+// ============ 字体 ============
+$font-size-base: 14px !default;
+$font-size-lg: 16px !default;
+$font-size-sm: 12px !default;
+
+// ============ 圆角 ============
+$border-radius-base: 4px !default;
+$border-radius-sm: 2px !default;
+
+// ============ 阴影 ============
+$shadow-card: inset 0px 0px 20px #073e84 !default;
+$shadow-dialog: 0 0 30px rgba(0, 195, 255, 0.3) !default;
+
+// ============ 响应式函数 ============
+// 计算宽度
+@function cw($px) {
+  @return calc($px / $baseWidth) * 100vw;
+}
+
+// 计算高度
+@function ch($px) {
+  @return calc($px / $baseHeight) * 100vh;
+}
+
+// 字体大小转换函数（带最小限制）
+@function font-cw($px, $min: 10px) {
+  $vw: calc($px / $baseWidth) * 100vw;
+  @return max($vw, $min);
+}
+
+// 快速设置宽高
+@mixin size($width, $height: $width) {
+  width: cw($width);
+  height: ch($height);
+}
+
+// ============ 常用混入 ============
+// 文字渐变效果
+@mixin text-gradient($gradient: $gradient-primary) {
+  background: $gradient;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+// 隐藏滚动条
+@mixin hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+// 科幻边框效果
+@mixin sci-fi-border($color: $border-highlight, $size: 12px) {
+  position: relative;
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    width: $size;
+    height: $size;
+    border: 2px solid $color;
+    transition: all 0.3s ease;
+  }
+
+  &::before {
+    top: -2px;
+    left: -2px;
+    border-right: none;
+    border-bottom: none;
+  }
+
+  &::after {
+    bottom: -2px;
+    right: -2px;
+    border-left: none;
+    border-top: none;
+  }
+}
+
+// 卡片基础样式
+@mixin card-base {
+  background: $bg-card;
+  border: 1px solid $border-primary;
+  box-shadow: $shadow-card;
+}
