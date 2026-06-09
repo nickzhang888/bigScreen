@@ -3,7 +3,7 @@
  * @Author: xianghaifeng
  * @Date: 2025-09-10 14:27:07
  * @LastEditors: xianghaifeng
- * @LastEditTime: 2026-03-24 13:18:23
+ * @LastEditTime: 2026-04-28 09:30:00
 -->
 <template>
   <div class="dashboard">
@@ -83,12 +83,12 @@
       <div class="right-column">
         <div class="left-top">
           <Card title="标题一" variant="new">
-            <component :is="currentRightTopComponent" />
+            <component :is="currentRightTopComponent" @row-click="handleDeviceClick" />
           </Card>
         </div>
         <div class="left-bottom">
           <Card title="标题二" variant="new">
-            <component :is="currentRightCenterComponent" :list="berthData" />
+            <component :is="currentRightCenterComponent" :list="berthData" @card-click="handleBerthClick" />
           </Card>
         </div>
         <div class="left-bottom">
@@ -99,9 +99,20 @@
         </div>
       </div>
     </main>
-    <SciFiDialog :visible.sync="drillDownModal.visible" :title="drillDownModal.title" :content="drillDownModal.content"
-      width="500px" :closable="true" :close-on-click-overlay="true" :show-close="true">
-      <div v-html="drillDownModal.content" slot="default"></div>
+    <!-- 地图信息弹窗（在点位上方展示） -->
+    <MapPopup ref="mapPopup" :map-instance="mapInstance" :title="mapPopupTitle">
+      <div class="popup-custom-content">
+        <div class="popup-field" v-for="field in mapPopupFields" :key="field.label">
+          <span class="popup-field-label">{{ field.label }}</span>
+          <span class="popup-field-value">{{ field.value }}</span>
+        </div>
+      </div>
+    </MapPopup>
+
+    <!-- 全屏弹窗（列表/卡片点击） -->
+    <SciFiDialog :visible.sync="dialogVisible" :title="dialogTitle" width="500px" :closable="true"
+      :close-on-click-overlay="true">
+      <div v-html="dialogContent" slot="default"></div>
     </SciFiDialog>
   </div>
 </template>
@@ -119,6 +130,8 @@ import StatusMatrix from '../components/StatusMatrix.vue';
 import { mapState, mapActions } from 'vuex';
 import { EventBus } from '@/utils/eventBus';
 import SciFiDialog from '../components/SciFiDialog.vue';
+import MapPopup from '../components/MapPopup.vue';
+import { MAP_EVENTS } from '@/constants/map';
 
 export default {
   name: 'Demo2',
@@ -133,7 +146,8 @@ export default {
     LeftTop,
     BerthCardList,
     StatusMatrix,
-    SciFiDialog
+    SciFiDialog,
+    MapPopup
   },
   data() {
     return {
@@ -148,6 +162,16 @@ export default {
       polygonsVisible: true,  // 多边形图层可见性
       linesVisible: true,     // 线图层可见性
       labelsVisible: true,    // 标签图层可见性
+
+      // 地图弹窗
+      mapPopupTitle: '',
+      mapPopupFields: [],
+
+      // 全屏弹窗
+      dialogVisible: false,
+      dialogTitle: '',
+      dialogContent: '',
+
       berthData: [
         {
           status: 'running',        // 状态: running=橙色, 其他=蓝色
@@ -249,13 +273,79 @@ export default {
   computed: {
     ...mapState({
       activeModule: state => state.app.activeModule,
-      drillDownModal: state => state.map.drillDownModal,
+      mapInstance: state => state.map.instance,
     }),
   },
   methods: {
     ...mapActions({
       changeModule: 'app/changeModule',
     }),
+    /**
+ * 设备列表行点击 - 全屏弹窗
+ */
+    handleDeviceClick({ row, index }) {
+      const statusMap = { '正常': '正常', '警告': '警告' }
+      const statusColorMap = { '正常': '#52c41a', '警告': '#f5222d' }
+      this.dialogTitle = '设备详情'
+      this.dialogContent = `
+        <div class="detail-section">
+          <div class="detail-row">
+            <span class="detail-label">设备名称</span>
+            <span class="detail-value">${row.name}</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">所在位置</span>
+            <span class="detail-value">${row.value}</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">运行状态</span>
+            <span class="detail-value" style="color:${statusColorMap[row.status]}">${statusMap[row.status]}</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">更新时间</span>
+            <span class="detail-value">${row.time}</span>
+          </div>
+        </div>`
+      this.dialogVisible = true
+    },
+    /**
+  * 泊位卡片点击 - 全屏弹窗
+  */
+    handleBerthClick({ item, index }) {
+      this.dialogTitle = '泊位作业详情'
+      this.dialogContent = `
+        <div class="detail-section">
+          <div class="detail-row">
+            <span class="detail-label">泊位名称</span>
+            <span class="detail-value">${item.berthName}</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">作业状态</span>
+            <span class="detail-value">${item.statusText}</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">船舶名称</span>
+            <span class="detail-value">${item.shipName}</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">作业编号</span>
+            <span class="detail-value">${item.operationCode}</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">作业类型</span>
+            <span class="detail-value">${item.operationType}</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">货物名称</span>
+            <span class="detail-value">${item.cargoName}</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">作业数量</span>
+            <span class="detail-value">${item.quantity} ${item.unit}</span>
+          </div>
+        </div>`
+      this.dialogVisible = true
+    },
     showMapData() {
       // 示例点数据 - 在地图中心附近添加几个点
       const samplePoints = [
@@ -430,18 +520,46 @@ export default {
       this.polygonsVisible = false;
       this.linesVisible = false;
       this.labelsVisible = false;
+    },
+
+    /**
+     * 地图元素点击 - 地图弹窗
+     */
+    handleMapElementClick({ type, properties, lngLat }) {
+      if (!lngLat || !this.mapInstance) return
+
+      if (this.$refs.mapPopup) {
+        this.$refs.mapPopup.close()
+      }
+
+      const name = properties.title || properties.name || '未知元素'
+      const typeLabel = { point: '点位', line: '线路', polygon: '区域' }[type]
+
+      this.mapPopupTitle = name
+      this.mapPopupFields = [
+        { label: '编号', value: properties.id || '-' },
+        { label: '类型', value: typeLabel }
+      ]
+
+      this.$nextTick(() => {
+        if (this.$refs.mapPopup) {
+          this.$refs.mapPopup.open([lngLat.lng, lngLat.lat])
+        }
+      })
     }
   },
   mounted() {
     // 监听地图加载完成事件
-    EventBus.$on('mapLoaded', () => {
-      console.log('地图加载完成，显示地图数据');
-      this.showMapData();
-    });
+    EventBus.$on(MAP_EVENTS.LOAD, this.showMapData);
+    // 监听地图元素点击事件
+    EventBus.$on(MAP_EVENTS.ELEMENT_CLICKED, this.handleMapElementClick);
   },
   beforeDestroy() {
-    // 移除事件监听
-    EventBus.$off('mapLoaded');
+    EventBus.$off(MAP_EVENTS.LOAD, this.showMapData);
+    EventBus.$off(MAP_EVENTS.ELEMENT_CLICKED, this.handleMapElementClick);
+    if (this.$refs.mapPopup) {
+      this.$refs.mapPopup.close();
+    }
   }
 };
 </script>
@@ -657,6 +775,59 @@ export default {
     .el-icon-arrow-up {
       color: rgba(29, 168, 236, 1) !important;
     }
+  }
+}
+
+// 地图弹窗自定义内容
+.popup-custom-content {
+  min-width: 160px;
+}
+
+.popup-field {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 3px 0;
+
+  .popup-field-label {
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 12px;
+  }
+
+  .popup-field-value {
+    color: #e6f7ff;
+    font-size: 12px;
+    font-weight: 500;
+  }
+}
+</style>
+
+<style lang="scss">
+// SciFiDialog 内详情样式
+.detail-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.detail-row {
+  display: flex;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(0, 195, 255, 0.1);
+
+  .detail-label {
+    width: 100px;
+    flex-shrink: 0;
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 14px;
+  }
+
+  .detail-value {
+    flex: 1;
+    color: #e6f7ff;
+    font-size: 14px;
+    font-weight: 500;
   }
 }
 </style>

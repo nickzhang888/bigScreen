@@ -3,7 +3,7 @@
  * @Author: xianghaifeng
  * @Date: 2025-09-30 16:09:56
  * @LastEditors: xianghaifeng
- * @LastEditTime: 2026-03-24 10:33:03
+ * @LastEditTime: 2026-04-23 11:08:00
 -->
 <template>
   <div class="map-container">
@@ -21,7 +21,7 @@ export default {
     return {
       map: null,
       center: [122.14287728680256, 29.95439033392877],
-      baseToken: '',
+      baseToken: '5984b171fc6959856f1582237230eb63',
     }
   },
   computed: {

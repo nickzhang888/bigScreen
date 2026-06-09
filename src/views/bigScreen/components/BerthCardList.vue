@@ -1,7 +1,8 @@
 <template>
   <div class="cards-container" ref="containerRef" @mouseenter="stopScroll" @mouseleave="startScroll">
     <div ref="contentRef" class="cards-content">
-      <div v-for="(item, index) in list" :key="'original-' + index" class="berth-card">
+      <div v-for="(item, index) in list" :key="'original-' + index" class="berth-card"
+        @click="handleCardClick(item, index)">
 
         <div class="status-ribbon"
           :class="{ 'ribbon-orange': item.status === 'running', 'ribbon-blue': item.status !== 'running' }">
@@ -32,7 +33,8 @@
       </div>
       <!-- 复制内容，用于无缝滚动 -->
       <template v-if="shouldShowCopy">
-        <div v-for="(item, index) in list" :key="'copy-' + index" class="berth-card">
+        <div v-for="(item, index) in list" :key="'copy-' + index" class="berth-card"
+          @click="handleCardClick(item, index)">
 
           <div class="status-ribbon"
             :class="{ 'ribbon-orange': item.status === 'running', 'ribbon-blue': item.status !== 'running' }">
@@ -178,6 +180,12 @@ export default {
       // 窗口大小变化时重新检查是否需要滚动
       this.stopScroll()
       this.startScroll()
+    },
+    /**
+     * 卡片点击事件
+     */
+    handleCardClick(item, index) {
+      this.$emit('card-click', { item, index })
     }
   },
   watch: {
@@ -196,7 +204,7 @@ export default {
 }
 </script>
 
-<style scoped>
+<style scoped lang="scss">
 /* 容器背景，模拟深色大背景 */
 .cards-container {
   /* background-color: #050a1f; */
@@ -242,6 +250,12 @@ export default {
   height: 80px;
   /* 固定高度保持一致性 */
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+  cursor: pointer;
+  transition: background 0.2s;
+
+  &:hover {
+    background: linear-gradient(90deg, rgba(18, 30, 70, 1) 0%, rgba(12, 18, 45, 1) 100%);
+  }
 }
 
 /* --- 左侧状态旗帜 --- */

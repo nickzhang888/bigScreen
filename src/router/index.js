@@ -7,6 +7,7 @@
  */
 import VueRouter from "vue-router";
 import Vue from "vue";
+import { route } from "../../package.json";
 
 Vue.use(VueRouter);
 export const routes = [
@@ -112,11 +113,31 @@ export const routes = [
       ),
   },
   {
+    path: "/hse",
+    name: "Hse",
+    meta: {
+      title: "大屏HSE",
+      // unPublish: true // 有这个标识的页面不发布
+    },
+    component: () =>
+      import(/* webpackChunkName: "hse" */ "../views/bigScreen/hse/index.vue"),
+  },
+  {
+    path: "/equipDashboard",
+    name: "EquipDashboard",
+    meta: {
+      title: "设备运行看板",
+    },
+    component: () =>
+      import(
+        /* webpackChunkName: "equipDashboard" */ "../views/bigScreen/equipDashboard/index.vue"
+      ),
+  },
+  {
     path: "/demo8",
     name: "Demo8",
     meta: {
       title: "大屏示例8",
-      // unPublish: true // 有这个标识的页面不发布
     },
     component: () =>
       import(
@@ -127,7 +148,7 @@ export const routes = [
 
 const router = new VueRouter({
   mode: "history",
-  base: "/bigScreen",
+  base: "/csafety-bigscreen",
   routes,
 });
 

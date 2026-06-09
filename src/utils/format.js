@@ -12,13 +12,13 @@
  * formatNumber(1234567.89, 2) // '1,234,567.89'
  */
 export function formatNumber(num, decimals = 0) {
-  if (num === null || num === undefined || num === '') return '-'
-  const n = Number(num)
-  if (isNaN(n)) return '-'
-  return n.toLocaleString('zh-CN', {
+  if (num === null || num === undefined || num === "") return "-";
+  const n = Number(num);
+  if (isNaN(n)) return "-";
+  return n.toLocaleString("zh-CN", {
     minimumFractionDigits: decimals,
-    maximumFractionDigits: decimals
-  })
+    maximumFractionDigits: decimals,
+  });
 }
 
 /**
@@ -30,10 +30,10 @@ export function formatNumber(num, decimals = 0) {
  * formatPercent(85.5) // '85.5%'
  */
 export function formatPercent(value, decimals = 1) {
-  if (value === null || value === undefined || value === '') return '-'
-  const n = Number(value)
-  if (isNaN(n)) return '-'
-  return `${n.toFixed(decimals)}%`
+  if (value === null || value === undefined || value === "") return "-";
+  const n = Number(value);
+  if (isNaN(n)) return "-";
+  return `${n.toFixed(decimals)}%`;
 }
 
 /**
@@ -45,14 +45,14 @@ export function formatPercent(value, decimals = 1) {
  * formatFileSize(1024) // '1 KB'
  */
 export function formatFileSize(bytes, decimals = 2) {
-  if (bytes === 0) return '0 B'
-  if (!bytes) return '-'
+  if (bytes === 0) return "0 B";
+  if (!bytes) return "-";
 
-  const k = 1024
-  const sizes = ['B', 'KB', 'MB', 'GB', 'TB']
-  const i = Math.floor(Math.log(bytes) / Math.log(k))
+  const k = 1024;
+  const sizes = ["B", "KB", "MB", "GB", "TB"];
+  const i = Math.floor(Math.log(bytes) / Math.log(k));
 
-  return `${parseFloat((bytes / Math.pow(k, i)).toFixed(decimals))} ${sizes[i]}`
+  return `${parseFloat((bytes / Math.pow(k, i)).toFixed(decimals))} ${sizes[i]}`;
 }
 
 /**
@@ -63,8 +63,8 @@ export function formatFileSize(bytes, decimals = 2) {
  * formatPhone('13812345678') // '138****5678'
  */
 export function formatPhone(phone) {
-  if (!phone) return '-'
-  return String(phone).replace(/(\d{3})\d{4}(\d{4})/, '$1****$2')
+  if (!phone) return "-";
+  return String(phone).replace(/(\d{3})\d{4}(\d{4})/, "$1****$2");
 }
 
 /**
@@ -76,11 +76,11 @@ export function formatPhone(phone) {
  * @example
  * formatMoney(1234567.89) // '¥1,234,567.89'
  */
-export function formatMoney(amount, symbol = '¥', decimals = 2) {
-  if (amount === null || amount === undefined || amount === '') return '-'
-  const n = Number(amount)
-  if (isNaN(n)) return '-'
-  return `${symbol}${formatNumber(n, decimals)}`
+export function formatMoney(amount, symbol = "¥", decimals = 2) {
+  if (amount === null || amount === undefined || amount === "") return "-";
+  const n = Number(amount);
+  if (isNaN(n)) return "-";
+  return `${symbol}${formatNumber(n, decimals)}`;
 }
 
 /**
@@ -90,7 +90,7 @@ export function formatMoney(amount, symbol = '¥', decimals = 2) {
  * @returns {string} 补零后的字符串
  */
 export function padZero(num, length = 2) {
-  return String(num).padStart(length, '0')
+  return String(num).padStart(length, "0");
 }
 
 /**
@@ -101,18 +101,18 @@ export function padZero(num, length = 2) {
  * @example
  * formatDate(new Date(), 'YYYY-MM-DD') // '2025-03-24'
  */
-export function formatDate(date, format = 'YYYY-MM-DD HH:mm:ss') {
-  if (!date) return '-'
+export function formatDate(date, format = "YYYY-MM-DD HH:mm:ss") {
+  if (!date) return "-";
 
-  const d = new Date(date)
-  if (isNaN(d.getTime())) return '-'
+  const d = new Date(date);
+  if (isNaN(d.getTime())) return "-";
 
-  const year = d.getFullYear()
-  const month = d.getMonth() + 1
-  const day = d.getDate()
-  const hours = d.getHours()
-  const minutes = d.getMinutes()
-  const seconds = d.getSeconds()
+  const year = d.getFullYear();
+  const month = d.getMonth() + 1;
+  const day = d.getDate();
+  const hours = d.getHours();
+  const minutes = d.getMinutes();
+  const seconds = d.getSeconds();
 
   const tokens = {
     YYYY: year,
@@ -120,15 +120,15 @@ export function formatDate(date, format = 'YYYY-MM-DD HH:mm:ss') {
     DD: padZero(day),
     HH: padZero(hours),
     mm: padZero(minutes),
-    ss: padZero(seconds)
-  }
+    ss: padZero(seconds),
+  };
 
-  let result = format
-  Object.keys(tokens).forEach(key => {
-    result = result.replace(new RegExp(key, 'g'), tokens[key])
-  })
+  let result = format;
+  Object.keys(tokens).forEach((key) => {
+    result = result.replace(new RegExp(key, "g"), tokens[key]);
+  });
 
-  return result
+  return result;
 }
 
 /**
@@ -137,32 +137,32 @@ export function formatDate(date, format = 'YYYY-MM-DD HH:mm:ss') {
  * @returns {string} 相对时间描述
  */
 export function formatRelativeTime(date) {
-  if (!date) return '-'
+  if (!date) return "-";
 
-  const d = new Date(date)
-  if (isNaN(d.getTime())) return '-'
+  const d = new Date(date);
+  if (isNaN(d.getTime())) return "-";
 
-  const now = new Date()
-  const diff = now.getTime() - d.getTime()
+  const now = new Date();
+  const diff = now.getTime() - d.getTime();
 
-  const minute = 60 * 1000
-  const hour = 60 * minute
-  const day = 24 * hour
-  const week = 7 * day
-  const month = 30 * day
+  const minute = 60 * 1000;
+  const hour = 60 * minute;
+  const day = 24 * hour;
+  const week = 7 * day;
+  const month = 30 * day;
 
   if (diff < minute) {
-    return '刚刚'
+    return "刚刚";
   } else if (diff < hour) {
-    return `${Math.floor(diff / minute)}分钟前`
+    return `${Math.floor(diff / minute)}分钟前`;
   } else if (diff < day) {
-    return `${Math.floor(diff / hour)}小时前`
+    return `${Math.floor(diff / hour)}小时前`;
   } else if (diff < week) {
-    return `${Math.floor(diff / day)}天前`
+    return `${Math.floor(diff / day)}天前`;
   } else if (diff < month) {
-    return `${Math.floor(diff / week)}周前`
+    return `${Math.floor(diff / week)}周前`;
   } else {
-    return formatDate(date, 'YYYY-MM-DD')
+    return formatDate(date, "YYYY-MM-DD");
   }
 }
 
@@ -173,8 +173,21 @@ export function formatRelativeTime(date) {
  * @param {string} [suffix='...'] - 后缀
  * @returns {string} 截断后的字符串
  */
-export function truncate(str, length = 50, suffix = '...') {
-  if (!str) return '-'
-  if (str.length <= length) return str
-  return str.substring(0, length) + suffix
+export function truncate(str, length = 50, suffix = "...") {
+  if (!str) return "-";
+  if (str.length <= length) return str;
+  return str.substring(0, length) + suffix;
+}
+/**
+ * @description: 改变数据
+ * @param {*} data 数据
+ * @param {*} obj 对象
+ * @return {*}
+ */
+export function formateData(data, obj) {
+  const list = data.map((item) => {
+    item.value = obj[item.key] || 0;
+    return item;
+  });
+  return list;
 }

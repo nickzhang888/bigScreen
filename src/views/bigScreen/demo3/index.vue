@@ -3,12 +3,12 @@
  * @Author: xianghaifeng
  * @Date: 2025-09-10 14:27:07
  * @LastEditors: xianghaifeng
- * @LastEditTime: 2025-10-31 14:45:28
+ * @LastEditTime: 2026-04-27 11:29:43
 -->
 <template>
   <div class="dashboard">
     <div class="map-container">
-      <!-- <Map /> -->
+      <Map />
     </div>
     <!-- 头部 -->
     <Header title="看板名称" backgroundColor="#02052E">
@@ -25,18 +25,22 @@
     <!-- 内容区 -->
     <main class="content">
       <div class="left-column">
-        <Card title="标题一" class="left-top" variant="new">
-          <template #title>
-            <el-select class="search-select" v-model="currentLeftTopComponent" size="mini" placeholder="请选择">
-              <el-option label="模块A" value="LeftTop" />
-              <el-option label="模块B" value="RightBottom" />
-            </el-select>
-          </template>
-          <component :is="currentLeftTopComponent" />
-        </Card>
-        <Card title="标题二" class="left-bottom" variant="new">
-          <component :is="currentLeftBottomComponent" />
-        </Card>
+        <div class="left-top">
+          <Card title="标题一" variant="new">
+            <template #title>
+              <el-select class="search-select" v-model="currentLeftTopComponent" size="mini" placeholder="请选择">
+                <el-option label="模块A" value="LeftTop" />
+                <el-option label="模块B" value="RightBottom" />
+              </el-select>
+            </template>
+            <component :is="currentLeftTopComponent" />
+          </Card>
+        </div>
+        <div class="left-bottom">
+          <Card title="标题二" variant="new">
+            <component :is="currentLeftBottomComponent" />
+          </Card>
+        </div>
       </div>
       <div class="center-column">
         <Card :showTitle="false" variant="new">
@@ -44,12 +48,16 @@
         </Card>
       </div>
       <div class="right-column">
-        <Card title="标题一" class="left-top" variant="new">
-          <component :is="currentRightTopComponent" :height="340" />
-        </Card>
-        <Card title="标题二" class="left-bottom" variant="new">
-          <component :is="currentRightBottomComponent" />
-        </Card>
+        <div class="left-top">
+          <Card title="标题一" class="left-top" variant="new">
+            <component :is="currentRightTopComponent" :height="340" />
+          </Card>
+        </div>
+        <div class="left-bottom">
+          <Card title="标题二" variant="new">
+            <component :is="currentRightBottomComponent" />
+          </Card>
+        </div>
       </div>
     </main>
   </div>

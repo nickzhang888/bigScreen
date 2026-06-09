@@ -25,6 +25,10 @@ export default {
       type: Array,
       default: () => [],
     },
+    maxNum: {
+      type: Number,
+      default: 0,
+    },
   },
   computed: {
     maxNum() {
