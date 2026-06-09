@@ -1,8 +1,8 @@
 <!--
  * @Descripttion: 自定义轮播图组件
- * @Author: xianghaifeng
+ * @Author: nick
  * @Date: 2025-09-30 11:29:49
- * @LastEditors: xianghaifeng
+ * @LastEditors: nick
  * @LastEditTime: 2025-10-29 09:27:00
 -->
 <template>

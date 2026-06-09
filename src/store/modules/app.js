@@ -1,8 +1,8 @@
 /*
  * @Descripttion: 
- * @Author: xianghaifeng
+ * @Author: nick
  * @Date: 2025-10-14 09:28:41
- * @LastEditors: xianghaifeng
+ * @LastEditors: nick
  * @LastEditTime: 2026-01-19 16:33:10
  */
 // src/store/modules/app.js

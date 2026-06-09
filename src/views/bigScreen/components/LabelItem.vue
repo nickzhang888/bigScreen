@@ -1,15 +1,12 @@
 <!--
  * @Description: 统一标签项组件，支持多种布局
- * @Author: xianghaifeng
+ * @Author: nick
  * @Date: 2025-09-19 15:31:55
  * @LastEditors: Claude
  * @LastEditTime: 2025-03-24
 -->
 <template>
-  <div
-    :class="['bs-label-item', `bs-label-item--${direction}`]"
-    :style="itemStyle"
-  >
+  <div :class="['bs-label-item', `bs-label-item--${direction}`]" :style="itemStyle">
     <!-- 标题区域 -->
     <div class="bs-label-titles">
       <div class="bs-label-title" :style="{ textAlign: labelFloat }">{{ title }}</div>
@@ -24,13 +21,7 @@
         {{ content }}
         <span v-if="unit" class="bs-label-unit">{{ unit }}</span>
       </div>
-      <img
-        v-if="showImage"
-        :src="imageSrc"
-        alt=""
-        class="bs-label-image"
-        :style="imageStyle"
-      >
+      <img v-if="showImage" :src="imageSrc" alt="" class="bs-label-image" :style="imageStyle">
     </div>
   </div>
 </template>

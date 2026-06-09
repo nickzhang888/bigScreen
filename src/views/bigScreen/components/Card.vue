@@ -1,18 +1,14 @@
 <!--
  * @Description: 统一卡片组件，支持多种样式变体
- * @Author: xianghaifeng
+ * @Author: nick
  * @Date: 2025-09-11 16:40:22
- * @LastEditors: xianghaifeng
+ * @LastEditors: nick
  * @LastEditTime: 2026-03-24 10:55:35
 -->
 <template>
   <div :class="['bs-card-wrapper', `bs-card-wrapper--${variant}`]">
     <!-- 标题在外部（NewCard 样式） -->
-    <div
-      v-if="variant === 'new' && showTitle"
-      class="bs-card-title bs-card-title--outer"
-      @click="handleClick"
-    >
+    <div v-if="variant === 'new' && showTitle" class="bs-card-title bs-card-title--outer" @click="handleClick">
       <span class="title-text">{{ title }}</span>
       <slot name="title"></slot>
     </div>
@@ -22,22 +18,13 @@
       <template v-if="showCorner">
         <div class="bs-corner bs-corner--top-left" :style="cornerStyle"></div>
         <div class="bs-corner bs-corner--top-right" :style="cornerStyle"></div>
-        <div
-          class="bs-corner bs-corner--bottom-left"
-          :style="cornerStyle"
-        ></div>
-        <div
-          class="bs-corner bs-corner--bottom-right"
-          :style="cornerStyle"
-        ></div>
+        <div class="bs-corner bs-corner--bottom-left" :style="cornerStyle"></div>
+        <div class="bs-corner bs-corner--bottom-right" :style="cornerStyle"></div>
       </template>
 
       <div class="bs-card-container">
         <!-- 标题在内部（Card 样式） -->
-        <div
-          v-if="variant === 'default' && showTitle"
-          class="bs-card-title bs-card-title--inner"
-        >
+        <div v-if="variant === 'default' && showTitle" class="bs-card-title bs-card-title--inner">
           <img v-if="titleIcon" class="title-icon" :src="titleIcon" alt="" />
           <span>{{ title }}</span>
         </div>
@@ -203,19 +190,23 @@ export default {
       padding-left: cw(10);
       padding-right: cw(25);
     }
+
     .el-input__suffix {
       right: cw(5);
+
       .el-select__caret {
         color: #00ffff;
         font-size: font-cw(12);
       }
     }
+
     .el-input__inner:hover,
     .el-input__inner:focus {
       border-color: rgba(29, 168, 236, 0.8);
     }
   }
 }
+
 // 使用带前缀的类名避免冲突
 .bs-card-wrapper {
   width: 100%;
@@ -387,17 +378,21 @@ export default {
     color: rgba(255, 255, 255, 0.8);
     font-size: 13px;
   }
+
   .el-select-dropdown__item:hover,
   .el-select-dropdown__item.hover {
     background: rgba(29, 168, 236, 0.2) !important;
     color: #00ffff;
   }
+
   .el-select-dropdown__item.selected {
     color: #00ffff;
     font-weight: 700;
   }
+
   .popper__arrow {
     border-bottom-color: rgba(5, 24, 58, 0.95) !important;
+
     &::after {
       border-bottom-color: rgba(5, 24, 58, 0.95) !important;
     }

@@ -1,8 +1,8 @@
 <!--
  * @Descripttion: 
- * @Author: xianghaifeng
+ * @Author: nick
  * @Date: 2025-09-15 09:02:38
- * @LastEditors: xianghaifeng
+ * @LastEditors: nick
  * @LastEditTime: 2025-10-11 16:07:36
 -->
 <template>
@@ -11,40 +11,20 @@
       <el-row class="row">
         <el-col :span="8" style="height: 100%">
           <div class="item border-right">
-            <LabelItem
-              title="隐患数量"
-              labelFloat="right"
-              :content="deptEvaluation.hiddenDangerNum"
-              unit="个"
-              numberSize="1.25vw"
-              labelSize="0.75vw"
-            ></LabelItem>
+            <LabelItem title="隐患数量" labelFloat="right" :content="deptEvaluation.hiddenDangerNum" unit="个"
+              numberSize="1.25vw" labelSize="0.75vw"></LabelItem>
           </div>
         </el-col>
         <el-col :span="8" style="height: 100%">
           <div class="item border-right">
-            <LabelItem
-              title="已验收"
-              labelFloat="right"
-              :content="deptEvaluation.hiddenDangerCheckNum"
-              unit="个"
-              numberSize="1.25vw"
-              labelSize="0.75vw"
-              numberColor="#FF8D1A"
-            ></LabelItem>
+            <LabelItem title="已验收" labelFloat="right" :content="deptEvaluation.hiddenDangerCheckNum" unit="个"
+              numberSize="1.25vw" labelSize="0.75vw" numberColor="#FF8D1A"></LabelItem>
           </div>
         </el-col>
         <el-col :span="8" style="height: 100%">
           <div class="item">
-            <LabelItem
-              title="整改率"
-              labelFloat="right"
-              :content="deptEvaluation.hiddenDangerRectifyRate"
-              unit="%"
-              numberSize="1.2vw"
-              labelSize="0.75vw"
-              numberColor="#FF8D1A"
-            ></LabelItem>
+            <LabelItem title="整改率" labelFloat="right" :content="deptEvaluation.hiddenDangerRectifyRate" unit="%"
+              numberSize="1.2vw" labelSize="0.75vw" numberColor="#FF8D1A"></LabelItem>
           </div>
         </el-col>
       </el-row>
@@ -52,28 +32,14 @@
       <el-row class="row">
         <el-col :span="12" style="height: 100%">
           <div class="item border-right">
-            <LabelItem
-              title="一般隐患数"
-              labelFloat="right"
-              :content="deptEvaluation.generalHiddenDangerNum"
-              unit="个"
-              numberSize="1.25vw"
-              labelSize="0.75vw"
-              numberColor="#FF8D1A"
-            ></LabelItem>
+            <LabelItem title="一般隐患数" labelFloat="right" :content="deptEvaluation.generalHiddenDangerNum" unit="个"
+              numberSize="1.25vw" labelSize="0.75vw" numberColor="#FF8D1A"></LabelItem>
           </div>
         </el-col>
         <el-col :span="12" style="height: 100%">
           <div class="item">
-            <LabelItem
-              title="重大隐患数"
-              labelFloat="right"
-              :content="deptEvaluation.majorHiddenDangerNum"
-              unit="个"
-              numberSize="1.25vw"
-              labelSize="0.75vw"
-              numberColor="#FF8D1A"
-            ></LabelItem>
+            <LabelItem title="重大隐患数" labelFloat="right" :content="deptEvaluation.majorHiddenDangerNum" unit="个"
+              numberSize="1.25vw" labelSize="0.75vw" numberColor="#FF8D1A"></LabelItem>
           </div>
         </el-col>
       </el-row>
@@ -81,41 +47,20 @@
       <el-row class="row">
         <el-col :span="8" style="height: 100%">
           <div class="item border-right">
-            <LabelItem
-              title="本月新增"
-              labelFloat="right"
-              :content="deptEvaluation.newAddNum"
-              unit="个"
-              numberSize="1.25vw"
-              labelSize="0.75vw"
-              numberColor="#00FFFF"
-            ></LabelItem>
+            <LabelItem title="本月新增" labelFloat="right" :content="deptEvaluation.newAddNum" unit="个" numberSize="1.25vw"
+              labelSize="0.75vw" numberColor="#00FFFF"></LabelItem>
           </div>
         </el-col>
         <el-col :span="8" style="height: 100%">
           <div class="item border-right">
-            <LabelItem
-              title="待整改"
-              labelFloat="right"
-              :content="deptEvaluation.toRectifyNum"
-              unit="个"
-              numberSize="1.25vw"
-              labelSize="0.75vw"
-              numberColor="#FC5F28"
-            ></LabelItem>
+            <LabelItem title="待整改" labelFloat="right" :content="deptEvaluation.toRectifyNum" unit="个"
+              numberSize="1.25vw" labelSize="0.75vw" numberColor="#FC5F28"></LabelItem>
           </div>
         </el-col>
         <el-col :span="8" style="height: 100%">
           <div class="item">
-            <LabelItem
-              title=" 逾期"
-              labelFloat="right"
-              :content="deptEvaluation.expectedNum"
-              unit="个"
-              numberSize="1.25vw"
-              labelSize="0.75vw"
-              numberColor="#FC5F28"
-            >
+            <LabelItem title=" 逾期" labelFloat="right" :content="deptEvaluation.expectedNum" unit="个" numberSize="1.25vw"
+              labelSize="0.75vw" numberColor="#FC5F28">
             </LabelItem>
           </div>
         </el-col>

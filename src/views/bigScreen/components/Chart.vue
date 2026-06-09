@@ -1,8 +1,8 @@
 <!--
  * @Descripttion: 图表组件
- * @Author: xianghaifeng
+ * @Author: nick
  * @Date: 2025-09-17 17:08:08
- * @LastEditors: xianghaifeng
+ * @LastEditors: nick
  * @LastEditTime: 2025-10-29 09:27:04
 -->
 <!-- Chart组件 -->

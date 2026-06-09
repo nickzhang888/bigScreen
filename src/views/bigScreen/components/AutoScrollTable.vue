@@ -1,26 +1,17 @@
 <!--
  * @Descripttion: 自动滚动表格组件
- * @Author: xianghaifeng
+ * @Author: nick
  * @Date: 2025-10-29 09:27:12
- * @LastEditors: xianghaifeng
+ * @LastEditors: nick
  * @LastEditTime: 2025-10-29 11:10:23
 -->
 
 <template>
-  <div
-    class="auto-scroll-list"
-    ref="wrapper"
-    @mouseenter="handleMouseEnter"
-    @mouseleave="handleMouseLeave"
-    @wheel.prevent="handleWheel"
-  >
+  <div class="auto-scroll-list" ref="wrapper" @mouseenter="handleMouseEnter" @mouseleave="handleMouseLeave"
+    @wheel.prevent="handleWheel">
     <!-- 表头 -->
     <div v-if="showHeader" class="list-header">
-      <div
-        v-for="(col, index) in columns"
-        :key="index"
-        class="list-cell header-cell"
-      >
+      <div v-for="(col, index) in columns" :key="index" class="list-cell header-cell">
         {{ col.title }}
       </div>
     </div>
@@ -29,24 +20,11 @@
     <div class="list-body" ref="bodyWrapper">
       <div class="list-rows">
         <!-- 渲染两份数据，用于无缝滚动 -->
-        <div
-          v-for="(row, rowIndex) in displayData"
-          :key="rowIndex"
-          class="list-row"
-          @click="handleRowClick(row, rowIndex)"
-        >
-          <div
-            v-for="(col, colIndex) in columns"
-            :key="colIndex"
-            class="list-cell"
-          >
+        <div v-for="(row, rowIndex) in displayData" :key="rowIndex" class="list-row"
+          @click="handleRowClick(row, rowIndex)">
+          <div v-for="(col, colIndex) in columns" :key="colIndex" class="list-cell">
             <!-- 优先使用自定义插槽 -->
-            <slot
-              v-if="$scopedSlots[col.dataIndex]"
-              :name="col.dataIndex"
-              :row="row"
-              :value="row[col.dataIndex]"
-            />
+            <slot v-if="$scopedSlots[col.dataIndex]" :name="col.dataIndex" :row="row" :value="row[col.dataIndex]" />
             <!-- 默认渲染 -->
             <span v-else>{{ row[col.dataIndex] }}</span>
           </div>

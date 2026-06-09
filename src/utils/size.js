@@ -1,8 +1,8 @@
 /*
  * @Descripttion: 
- * @Author: xianghaifeng
+ * @Author: nick
  * @Date: 2025-09-12 15:28:15
- * @LastEditors: xianghaifeng
+ * @LastEditors: nick
  * @LastEditTime: 2025-09-15 09:40:41
  */
 const baseWidth = 1920;

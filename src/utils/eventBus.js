@@ -1,8 +1,8 @@
 /*
  * @Descripttion: 
- * @Author: xianghaifeng
+ * @Author: nick
  * @Date: 2025-10-14 09:27:38
- * @LastEditors: xianghaifeng
+ * @LastEditors: nick
  * @LastEditTime: 2025-10-14 09:27:46
  */
 // src/utils/eventBus.js

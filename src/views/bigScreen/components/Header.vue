@@ -1,8 +1,8 @@
 <!--
  * @Descripttion: 大屏头部
- * @Author: xianghaifeng
+ * @Author: nick
  * @Date: 2025-09-12 15:03:41
- * @LastEditors: xianghaifeng
+ * @LastEditors: nick
  * @LastEditTime: 2025-11-21 10:29:32
 -->
 <template>

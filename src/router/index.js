@@ -1,8 +1,8 @@
 /*
  * @Descripttion:
- * @Author: xianghaifeng
+ * @Author: nick
  * @Date: 2025-09-10 14:27:07
- * @LastEditors: xianghaifeng
+ * @LastEditors: nick
  * @LastEditTime: 2026-03-24 14:55:20
  */
 import VueRouter from "vue-router";

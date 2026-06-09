@@ -1,8 +1,8 @@
 /*
  * @Descripttion: 
- * @Author: xianghaifeng
+ * @Author: nick
  * @Date: 2025-09-30 16:53:48
- * @LastEditors: xianghaifeng
+ * @LastEditors: nick
  * @LastEditTime: 2025-11-20 13:34:52
  */
 export function createMapStyle(options) {

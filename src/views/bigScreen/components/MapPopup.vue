@@ -1,6 +1,6 @@
 <!--
  * @Description: 地图信息弹窗组件，在地图点位上方展示小弹窗
- * @Author: xianghaifeng
+ * @Author: nick
 -->
 <template>
   <div class="map-popup-content" v-if="visible">

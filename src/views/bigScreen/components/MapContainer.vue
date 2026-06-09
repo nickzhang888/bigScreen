@@ -1,8 +1,8 @@
 <!--
  * @Descripttion: 地图容器
- * @Author: xianghaifeng
+ * @Author: nick
  * @Date: 2025-10-14 09:31:54
- * @LastEditors: xianghaifeng
+ * @LastEditors: nick
  * @LastEditTime: 2026-01-19 16:34:58
 -->
 <template>
@@ -89,24 +89,20 @@ export default {
 
       switch (type) {
         case "point":
-          title = `点位详情: ${
-            properties.title || properties.name || "未知点位"
-          }`;
-          content = `<p>您点击了点位 <strong>${
-            properties.title || properties.name || "未知点位"
-          }</strong>。</p>`;
+          title = `点位详情: ${properties.title || properties.name || "未知点位"
+            }`;
+          content = `<p>您点击了点位 <strong>${properties.title || properties.name || "未知点位"
+            }</strong>。</p>`;
           break;
         case "line":
           title = `线路详情: ${properties.name || "未知线路"}`;
-          content = `<p>您点击了线路 <strong>${
-            properties.name || "未知线路"
-          }</strong>。</p>`;
+          content = `<p>您点击了线路 <strong>${properties.name || "未知线路"
+            }</strong>。</p>`;
           break;
         case "polygon":
           title = `区域详情: ${properties.name || "未知区域"}`;
-          content = `<p>您点击了区域 <strong>${
-            properties.name || "未知区域"
-          }</strong>。</p>`;
+          content = `<p>您点击了区域 <strong>${properties.name || "未知区域"
+            }</strong>。</p>`;
           break;
         default:
           title = "元素详情";

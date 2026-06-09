@@ -1,8 +1,8 @@
 /*
  * @Descripttion:
- * @Author: xianghaifeng
+ * @Author: nick
  * @Date: 2025-09-10 14:27:07
- * @LastEditors: xianghaifeng
+ * @LastEditors: nick
  * @LastEditTime: 2025-10-14 09:27:17
  */
 import Vue from "vue";

@@ -1,8 +1,8 @@
 /*
  * @Descripttion: Axios 请求封装
- * @Author: xianghaifeng
+ * @Author: nick
  * @Date: 2025-09-17 13:49:03
- * @LastEditors: xianghaifeng
+ * @LastEditors: nick
  * @LastEditTime: 2025-03-24
  */
 import qs from "qs";
