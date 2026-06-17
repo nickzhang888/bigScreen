@@ -32,10 +32,6 @@ export default {
       type: String,
       default: "",
     },
-    loading: {
-      type: Boolean,
-      default: false,
-    },
   },
   data() {
     return {
@@ -63,20 +59,6 @@ export default {
     window.removeEventListener("resize", this.handleResize);
   },
   watch: {
-    // 监听 loading 显示/隐藏
-    loading(val) {
-      if (!this.chartInstance) return;
-      if (val) {
-        this.chartInstance.showLoading({
-          text: "加载中...",
-          color: "#409eff",
-          textColor: "#666",
-          maskColor: "rgba(255, 255, 255, 0.8)",
-        });
-      } else {
-        this.chartInstance.hideLoading();
-      }
-    },
     options: {
       handler() {
         this.updateChart();
@@ -107,8 +89,6 @@ export default {
       const option =
         typeof this.options === "function" ? this.options() : this.options;
       this.chartInstance.setOption(option, true);
-      // 数据更新后自动隐藏 loading
-      this.chartInstance.hideLoading();
     },
 
     // resize 防抖
@@ -156,6 +136,7 @@ export default {
   width: 100%;
   height: 100%;
 }
+
 .no-data {
   display: flex;
   align-items: center;
